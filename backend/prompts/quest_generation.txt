@@ -1,0 +1,29 @@
+아래 프로젝트 구조를 분석하여 개발자가 코드를 탐험하며 학습할 수 있는 퀘스트를 생성하세요.
+
+[프로젝트 구조]
+$world_summary
+
+퀘스트 유형 및 개수:
+- Beginner (3개): 특정 함수나 클래스의 위치 찾기. xp_reward: 50
+- Exploration (2개): 코드 흐름이나 요청 경로 추적. xp_reward: 100
+- Structure (2개): 특정 지역의 핵심 역할 파악. xp_reward: 75
+
+반드시 아래 JSON 형식으로만 응답하세요. 다른 텍스트는 포함하지 마세요:
+{
+  "quests": [
+    {
+      "id": "q_001",
+      "type": "Beginner",
+      "title": "퀘스트 제목",
+      "description": "퀘스트 상세 설명",
+      "target": {
+        "type": "function",
+        "name": "함수명",
+        "file_path": "경로/파일.py",
+        "region_path": null
+      },
+      "xp_reward": 50,
+      "status": "incomplete"
+    }
+  ]
+}

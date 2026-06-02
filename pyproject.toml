@@ -1,0 +1,18 @@
+[project]
+name = "codequest"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "openai",
+    "pydantic",
+    "python-dotenv",
+]
+
+[project.scripts]
+codequest = "backend.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
