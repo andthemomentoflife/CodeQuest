@@ -8,21 +8,24 @@ interface NPCDialogProps {
   region: Region
   onClose: () => void
   onBack: () => void
+  initialMessage?: string
 }
 
-export function NPCDialog({ region, onClose, onBack }: NPCDialogProps) {
+export function NPCDialog({ region, onClose, onBack, initialMessage }: NPCDialogProps) {
   const [intro, setIntro] = useState('')
   const [introLoading, setIntroLoading] = useState(true)
   const [introError, setIntroError] = useState<string | null>(null)
   const [history, setHistory] = useState<Message[]>([])
   const bottomRef = useRef<HTMLDivElement>(null)
   const chatMutation = useNPCChat(region.id)
+  const initialSent = useRef(false)
 
   useEffect(() => {
     setIntro('')
     setIntroLoading(true)
     setIntroError(null)
     setHistory([])
+    initialSent.current = false
     const stop = streamNPCDescription(
       region.id,
       (chunk) => setIntro((prev) => prev + chunk),
@@ -34,6 +37,15 @@ export function NPCDialog({ region, onClose, onBack }: NPCDialogProps) {
     )
     return stop
   }, [region.id])
+
+  // 인트로가 끝나면 initialMessage 자동 전송
+  useEffect(() => {
+    if (!introLoading && initialMessage && !initialSent.current && !introError) {
+      initialSent.current = true
+      handleSend(initialMessage)
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [introLoading])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })

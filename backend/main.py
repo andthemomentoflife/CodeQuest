@@ -8,6 +8,7 @@ from pydantic import BaseModel
 
 from .analyzer.directory_scanner import scan_directory
 from .analyzer.models import ProjectAnalysis
+from .analyzer.python_parser import parse_with_locations
 from .npc.chat_handler import chat_with_npc
 from .npc.models import ChatRequest, Message, NPCContext
 from .npc.npc_describer import generate_npc_description
@@ -87,6 +88,20 @@ def analyze_project(request: AnalyzeRequest):
 @app.get("/world")
 def get_world():
     return _require_world()
+
+
+@app.get("/file")
+def get_file(path: str):
+    if not state.project_root:
+        raise HTTPException(404, "프로젝트가 분석되지 않았습니다.")
+    from pathlib import Path as _Path
+    root = _Path(state.project_root).resolve()
+    target = (root / path).resolve()
+    if not str(target).startswith(str(root)):
+        raise HTTPException(403, "접근 불가")
+    if not target.exists():
+        raise HTTPException(404, f"파일 없음: {path}")
+    return parse_with_locations(target)
 
 
 # ── NPC ───────────────────────────────────────────────

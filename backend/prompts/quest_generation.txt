@@ -5,7 +5,7 @@ $world_summary
 
 퀘스트 유형 및 개수:
 - Beginner (3개): 특정 함수나 클래스의 위치 찾기. xp_reward: 50
-- Exploration (2개): 코드 흐름이나 요청 경로 추적. xp_reward: 100
+- Exploration (2개): 특정 함수나 메서드의 내부 구현을 파악하기. target은 반드시 함수/메서드여야 하며, 사용자가 해당 파일을 열어 구현을 직접 읽어야 답할 수 있는 질문. xp_reward: 100
 - Structure (2개): 특정 지역의 핵심 역할 파악. xp_reward: 75
 
 반드시 아래 JSON 형식으로만 응답하세요. 다른 텍스트는 포함하지 마세요:

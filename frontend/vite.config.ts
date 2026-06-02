@@ -11,6 +11,7 @@ export default defineConfig({
       '/world': 'http://localhost:8000',
       '/npc': 'http://localhost:8000',
       '/quest': 'http://localhost:8000',
+      '/file': 'http://localhost:8000',
     },
   },
 })
